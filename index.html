@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff2df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Little Talkers">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Little Talkers!</title>
+<style>
+:root{--ink:#41364e;--muted:#756d7d;--purple:#7656b6;--lav:#eee8ff;--peach:#fff0dc;--pink:#ffe6ef;--line:#e8e1ed;--green:#e7f7ed;--white:#fff;--shadow:0 8px 28px #60477c12}
+*{box-sizing:border-box}body{margin:0;background:#fffaf5;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,sans-serif}
+button,select{font:inherit}button{cursor:pointer;touch-action:manipulation}
+.app{max-width:720px;margin:auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+.hero{padding:20px;border-radius:25px;background:linear-gradient(135deg,#ffefd7,#ffe5ef 56%,#e8eaff);box-shadow:var(--shadow)}
+.topline{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;font-weight:800;color:#65566f}
+.tag{background:#ffffffb8;border-radius:99px;padding:7px 11px}
+h1{font-size:32px;line-height:1.05;margin:15px 0 7px;letter-spacing:-1px}
+.hero p{margin:0;font-weight:650;font-size:14px;color:#62566b}
+.stats{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}
+.small{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.08em}
+.statval{font-size:18px;font-weight:900;margin-top:3px}
+.progress{height:8px;background:#eee8f1;border-radius:99px;overflow:hidden;margin-bottom:17px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b70cb,#e6a0bd);transition:width .25s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+select{border:1px solid var(--line);border-radius:12px;background:white;padding:10px;color:var(--ink);font-weight:700}
+.scene{margin-top:15px;text-align:center;padding:17px 15px;border-radius:22px;background:linear-gradient(145deg,#f1edff,#fff0e5)}
+.category{font-size:11px;letter-spacing:.12em;font-weight:900;color:#77688b}
+.emoji{font-size:60px;line-height:1.5;margin:5px 0}
+.scene h2{font-size:21px;margin:3px 0 6px}.scene p{margin:0;color:var(--muted);font-size:14px}
+.sectionhead{font-weight:900;font-size:15px;margin:20px 0 10px}
+.choices{display:grid;gap:9px}
+.choice{width:100%;border:2px solid var(--line);background:white;border-radius:16px;min-height:57px;padding:12px 14px;text-align:left;color:var(--ink);font-weight:750;display:flex;align-items:center;gap:11px;box-shadow:0 3px 10px #40304d08}
+.choice .letter{width:29px;height:29px;border-radius:10px;background:#f2eef8;display:grid;place-items:center;font-size:12px;flex:none}
+.choice.selected{border-color:#9275cb;background:#f8f5ff}.choice.correct{border-color:#60b58a;background:var(--green)}.choice.incorrect{border-color:#e5a26e;background:#fff3e7}
+.feedback{margin-top:12px;background:#f5f1f8;border-radius:15px;padding:13px 14px;font-size:14px;line-height:1.45;min-height:48px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.primary,.secondary{border:0;border-radius:14px;min-height:49px;padding:12px;font-weight:850}
+.primary{background:var(--purple);color:white}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}
+.primary:disabled{opacity:.4}.practice{margin-top:20px;padding:16px;border-radius:20px;background:#f8f5ff}
+.practice h3{font-size:16px;margin:0 0 5px}.hint{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 12px}
+.phrase{font-size:clamp(23px,5vw,30px);font-weight:900;line-height:1.2;margin:12px 0}
+.jp{font-size:13px;color:var(--muted);margin-top:7px}
+.practicebuttons{display:flex;gap:9px}.practicebuttons button{flex:1}
+.footer{text-align:center;font-size:11px;color:var(--muted);padding:18px 0 4px}
+button:focus-visible,select:focus-visible{outline:3px solid #a58bd8;outline-offset:3px}
+@media(min-width:600px){.app{padding-top:25px}.hero{padding:25px}.choices{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero">
+ <div class="topline"><span class="tag">⭐ ENGLISH ADVENTURE</span><span>🇺🇸 American English</span></div>
+ <h1>Little Talkers! 💬</h1>
+ <p>Play, speak and make new friends!</p>
+</header>
+<section class="stats">
+ <div><div class="small">YOUR ADVENTURE</div><div class="statval" id="levelName">Level 1 · Explorer</div></div>
+ <div style="text-align:right"><div class="small">YOUR STARS</div><div class="statval" id="stars">⭐ 0</div></div>
+</section>
+<div class="progress"><span id="bar"></span></div>
+<div class="row"><label for="age" class="small">CHOOSE YOUR LEVEL</label>
+<select id="age"><option value="4">Age 4 · Little Friend</option><option value="5" selected>Age 5 · Explorer</option><option value="6">Age 6 · Super Talker</option></select></div>
+<section class="scene">
+ <div class="category" id="category">AT SCHOOL</div>
+ <div class="emoji" id="emoji">🏫👧🏻👦🏻</div>
+ <h2 id="sceneTitle">You want to play with a friend!</h2>
+ <p id="prompt">What would you say?</p>
+</section>
+<div class="sectionhead">💭 Choose what sounds natural!</div>
+<div class="choices" id="choices"></div>
+<div class="feedback" id="feedback" aria-live="polite">Pick a phrase that fits this situation. 😊</div>
+<div class="actions"><button class="primary" id="check">Check my answer ✨</button><button class="secondary" id="next" disabled>Next challenge →</button></div>
+<section class="practice">
+ <h3>🎤 Let's say it together!</h3>
+ <p class="hint">Listen to the American English pronunciation, then say the whole phrase out loud.</p>
+ <div class="phrase" id="model">Do you want to play?</div>
+ <div class="jp" id="translation">一緒に遊びたい？</div>
+ <div class="practicebuttons" style="margin-top:13px"><button class="primary" id="listen">🔊 Listen</button><button class="secondary" id="slow">🐢 Slowly</button></div>
+</section>
+<div class="footer">🌈 Every conversation is a new adventure!<br>Progress is saved on this iPad.</div>
+</main>
+<script>
+const lessons=[
+{age:4,cat:"PLAYTIME",emoji:"🏖️👧🏻👦🏻",title:"You want to play with a friend!",prompt:"What would you say?",q:"Do you want to play?",jp:"一緒に遊びたい？",opts:["Do you want to play?","I'm going to sleep.","Where is my shoe?"],correct:0,why:"“Do you want to play?” is a friendly way to invite someone to play.",follow:"Your friend says yes! What can you say?",answer:"Yay! Let's play together!",answerJp:"やった！一緒に遊ぼう！"},
+{age:4,cat:"AT SCHOOL",emoji:"✏️📚👧🏻",title:"You need a pencil.",prompt:"Ask your teacher politely.",q:"Can I borrow a pencil?",jp:"鉛筆を借りてもいいですか？",opts:["I am a pencil.","Can I borrow a pencil?","I like bananas."],correct:1,why:"“Can I borrow a pencil?” is a friendly way to ask to use one.",follow:"Your teacher gives you a pencil. What do you say?",answer:"Thank you!",answerJp:"ありがとう！"},
+{age:4,cat:"FEELINGS",emoji:"🎁😃🎈",title:"You are very happy!",prompt:"Tell your friend how you feel.",q:"I'm so excited!",jp:"すごくワクワクしてる！",opts:["I'm so excited!","I'm very sleepy.","It's raining."],correct:0,why:"“I'm so excited!” tells someone you feel very happy and enthusiastic.",follow:"Your friend asks why. What can you say?",answer:"Because it's my birthday!",answerJp:"だって今日は私の誕生日だから！"},
+{age:5,cat:"FRIENDSHIP",emoji:"🧸👧🏻👦🏻",title:"Your friend has a toy you want to use.",prompt:"Ask for a turn.",q:"Can I have a turn?",jp:"私にも順番を回してくれる？",opts:["Give it to me now!","Can I have a turn?","I went home yesterday."],correct:1,why:"“Can I have a turn?” is a polite, natural way to ask to use something.",follow:"Your friend says, “Sure!” What can you say?",answer:"Thanks! You can have a turn after me.",answerJp:"ありがとう！私の次に使っていいよ。"},
+{age:5,cat:"AT SCHOOL",emoji:"🙋🏻‍♀️🏫🚻",title:"You need to use the bathroom.",prompt:"Ask your teacher politely.",q:"Can I go to the bathroom?",jp:"トイレに行ってもいいですか？",opts:["Where is the playground?","Can I go to the bathroom?","I am eating lunch."],correct:1,why:"“Can I go to the bathroom?” is a common classroom request.",follow:"Your teacher says yes. What can you say?",answer:"Thank you. I'll be right back!",answerJp:"ありがとう。すぐ戻ってきます！"},
+{age:5,cat:"CONVERSATION",emoji:"🧩🤔👦🏻",title:"You don't understand the game.",prompt:"Ask your friend for help.",q:"Can you show me how?",jp:"やり方を見せてくれる？",opts:["Can you show me how?","I already know everything.","It is my favorite food."],correct:0,why:"“Can you show me how?” is a natural way to ask someone to demonstrate.",follow:"Your friend shows you. What can you say?",answer:"Oh, I get it now!",answerJp:"ああ、今わかった！"},
+{age:5,cat:"FEELINGS",emoji:"😟🧒🏻💬",title:"You accidentally break a toy.",prompt:"Tell your friend how you feel.",q:"I'm really sorry.",jp:"本当にごめんなさい。",opts:["I'm really sorry.","That's not my problem.","Let's eat dinner."],correct:0,why:"“I'm really sorry” is a sincere way to apologize.",follow:"Your friend says, “It's okay.” What can you say?",answer:"Thank you for understanding.",answerJp:"わかってくれてありがとう。"},
+{age:6,cat:"MAKING FRIENDS",emoji:"🛝👧🏻👦🏻🌳",title:"A new child joins your class.",prompt:"Make them feel welcome.",q:"Would you like to play with us?",jp:"私たちと一緒に遊ばない？",opts:["Why are you here?","Would you like to play with us?","I don't have any toys."],correct:1,why:"“Would you like to play with us?” is a warm, friendly invitation.",follow:"They say yes! Keep the conversation going.",answer:"Great! What do you like to play?",answerJp:"いいね！何をして遊ぶのが好き？"},
+{age:6,cat:"SOLVING PROBLEMS",emoji:"🧱🏗️😕",title:"Your block tower keeps falling down.",prompt:"Ask a friend to work together.",q:"Can we try it together?",jp:"一緒にやってみない？",opts:["It is all your fault.","Can we try it together?","I don't want to see it."],correct:1,why:"“Can we try it together?” invites teamwork and sounds encouraging.",follow:"Your friend agrees. Suggest an idea.",answer:"Maybe we can make the base bigger.",answerJp:"土台をもっと大きくできるかも。"},
+{age:6,cat:"SHARING IDEAS",emoji:"🌧️☀️🧒🏻",title:"Your friend wants to play outside, but it is raining.",prompt:"Suggest another idea.",q:"How about playing inside?",jp:"中で遊ぶのはどう？",opts:["How about playing inside?","I am a little cloud.","You should go away."],correct:0,why:"“How about…?” is a natural way to make a friendly suggestion.",follow:"Your friend likes the idea. What next?",answer:"We could build a fort!",answerJp:"秘密基地を作れるよ！"},
+{age:6,cat:"CONVERSATION",emoji:"🎨🖼️👧🏻👦🏻",title:"Your friend shows you a beautiful drawing.",prompt:"Ask them to tell you more.",q:"How did you make that?",jp:"どうやって作ったの？",opts:["That is boring.","How did you make that?","I need to go to bed."],correct:1,why:"“How did you make that?” shows interest and keeps a conversation going.",follow:"Your friend explains. Show interest.",answer:"That's really cool! Tell me more.",answerJp:"すごくいいね！もっと教えて！"},
+{age:6,cat:"EXPRESSING YOURSELF",emoji:"🧒🏻💭🌈",title:"You have a different idea.",prompt:"Share your opinion kindly.",q:"I see what you mean, but…",jp:"言いたいことはわかるけど…",opts:["You are always wrong.","I see what you mean, but…","I don't care about you."],correct:1,why:"“I see what you mean, but…” respectfully introduces a different opinion.",follow:"Explain your idea.",answer:"Maybe we could try another way.",answerJp:"別の方法を試してみてもいいかも。"}
+];
+let age=5,index=0,selected=-1,completed=false;
+const $=id=>document.getElementById(id);
+let state={stars:0,done:[]};try{state=Object.assign(state,JSON.parse(localStorage.getItem("littleTalkersProgress")||"{}"))}catch(e){}
+function pool(){return lessons.filter(x=>x.age<=age)}
+function save(){localStorage.setItem("littleTalkersProgress",JSON.stringify(state));$("stars").textContent="⭐ "+state.stars}
+function say(text,rate=.88){if(!("speechSynthesis"in window)){alert("Audio is not available in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate;u.pitch=1.04;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang==="en-US"&&/Samantha|Ava|Jenny|Aria|Google US/i.test(x.name))||voices.find(x=>x.lang==="en-US");if(v)u.voice=v;speechSynthesis.speak(u)}
+function render(){let p=pool();index=index%p.length;let l=p[index];selected=-1;completed=false;$("levelName").textContent="Level "+age+" · "+(age===4?"Little Friend":age===5?"Explorer":"Super Talker");$("category").textContent=l.cat;$("emoji").textContent=l.emoji;$("sceneTitle").textContent=l.title;$("prompt").textContent=l.prompt;$("model").textContent=l.q;$("translation").textContent=l.jp;$("feedback").textContent="Pick a phrase that fits this situation. 😊";$("check").disabled=false;$("next").disabled=true;$("bar").style.width=(index/p.length*100)+"%";$("choices").innerHTML="";
+l.opts.forEach((opt,i)=>{let b=document.createElement("button");b.className="choice";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span></span>';b.children[1].textContent=opt;b.onclick=()=>{if(completed)return;selected=i;document.querySelectorAll(".choice").forEach(x=>x.classList.toggle("selected",x===b));$("model").textContent=opt};$("choices").appendChild(b)})}
+$("check").onclick=()=>{if(selected<0){$("feedback").textContent="Choose one phrase first! 😊";return}if(completed)return;completed=true;let l=pool()[index],good=selected===l.correct;[...document.querySelectorAll(".choice")].forEach((b,i)=>{if(i===l.correct)b.classList.add("correct");else if(i===selected)b.classList.add("incorrect")});if(good){let key=age+"-"+index;if(!state.done.includes(key)){state.done.push(key);state.stars++}$("feedback").innerHTML="🌟 <b>Awesome! Great choice!</b><br>"+l.why}else{$("feedback").innerHTML="💛 <b>Let's learn the natural phrase!</b><br>"+l.why}$("model").textContent=l.q;$("translation").textContent=l.jp;$("check").disabled=true;$("next").disabled=false;save();say(l.q)};
+$("next").onclick=()=>{if(!completed)return;index=(index+1)%pool().length;render()};
+$("listen").onclick=()=>say($("model").textContent);$("slow").onclick=()=>say($("model").textContent,.68);
+$("age").onchange=e=>{age=Number(e.target.value);index=0;render()};
+save();render();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
